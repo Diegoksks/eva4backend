@@ -1,0 +1,141 @@
+{
+  "info": {
+    "name": "TemucoSoft API",
+    "_postman_id": "b4c1a2e7-2d3d-4a37-9b0c-collection",
+    "description": "Colección básica para probar autenticación, sucursales, productos, inventario, ventas, órdenes y carrito.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin_cliente\",\n  \"password\": \"AdminCliente123!\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/token/", "host": ["{{baseUrl}}"], "path": ["token", ""] }
+      }
+    },
+    {
+      "name": "Perfil",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/profile/", "host": ["{{baseUrl}}"], "path": ["profile", ""] }
+      }
+    },
+    {
+      "name": "Sucursales - Listar",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/branches/", "host": ["{{baseUrl}}"], "path": ["branches", ""] }
+      }
+    },
+    {
+      "name": "Sucursales - Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sucursal Centro\",\n  \"phone\": \"+56912345678\",\n  \"address\": \"Av. Principal 123\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/branches/", "host": ["{{baseUrl}}"], "path": ["branches", ""] }
+      }
+    },
+    {
+      "name": "Productos - Listar",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/products/", "host": ["{{baseUrl}}"], "path": ["products", ""] }
+      }
+    },
+    {
+      "name": "Inventario - Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"branch\": 1,\n  \"product\": 1,\n  \"stock\": 50,\n  \"reorder_point\": 10\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/inventory/", "host": ["{{baseUrl}}"], "path": ["inventory", ""] }
+      }
+    },
+    {
+      "name": "Compras - Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"branch\": 1,\n  \"supplier\": 1,\n  \"product\": 1,\n  \"quantity\": 5,\n  \"cost\": 4500,\n  \"date\": \"2025-12-01\",\n  \"notes\": \"Reposición\" \n}"
+        },
+        "url": { "raw": "{{baseUrl}}/purchases/", "host": ["{{baseUrl}}"], "path": ["purchases", ""] }
+      }
+    },
+    {
+      "name": "Ventas - Listar",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/sales/", "host": ["{{baseUrl}}"], "path": ["sales", ""] }
+      }
+    },
+    {
+      "name": "Órdenes - Listar",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/orders/", "host": ["{{baseUrl}}"], "path": ["orders", ""] }
+      }
+    },
+    {
+      "name": "Carrito - Agregar",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"product\": 1,\n  \"quantity\": 2\n}" },
+        "url": { "raw": "{{baseUrl}}/cart/add/", "host": ["{{baseUrl}}"], "path": ["cart", "add", ""] }
+      }
+    },
+    {
+      "name": "Carrito - Checkout",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/cart/checkout/", "host": ["{{baseUrl}}"], "path": ["cart", "checkout", ""] }
+      }
+    },
+    {
+      "name": "Suscripción (mi empresa)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/subscriptions/me/", "host": ["{{baseUrl}}"], "path": ["subscriptions", "me", ""] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "token", "value": "" }
+  ]
+}

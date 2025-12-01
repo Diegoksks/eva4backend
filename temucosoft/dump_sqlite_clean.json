@@ -1,0 +1,863 @@
+[
+{
+  "model": "backend.company",
+  "pk": 1,
+  "fields": {
+    "name": "TemucoSoft",
+    "rut": "76.123.456-7",
+    "address": "Calle Principal 123, Temuco, Chile",
+    "phone": "+56912345678",
+    "email": "contacto@temucosoft.com",
+    "is_provider": true,
+    "is_active": true,
+    "created_at": "2025-11-29T06:26:11.745Z",
+    "updated_at": "2025-11-29T06:50:12.474Z"
+  }
+},
+{
+  "model": "backend.company",
+  "pk": 2,
+  "fields": {
+    "name": "Tienda El Centro",
+    "rut": "88.888.888-8",
+    "address": "Avenida Central 456, Temuco",
+    "phone": "+56987654321",
+    "email": "admin@tiendacentro.cl",
+    "is_provider": false,
+    "is_active": true,
+    "created_at": "2025-11-29T06:26:11.750Z",
+    "updated_at": "2025-11-29T21:15:14.621Z"
+  }
+},
+{
+  "model": "backend.company",
+  "pk": 4,
+  "fields": {
+    "name": "lol",
+    "rut": "99.999.999-9",
+    "address": "09101",
+    "phone": "+56971341946",
+    "email": "diegomunoz477@gmail.com",
+    "is_provider": false,
+    "is_active": true,
+    "created_at": "2025-11-29T21:21:06.760Z",
+    "updated_at": "2025-11-30T01:58:58.812Z"
+  }
+},
+{
+  "model": "backend.company",
+  "pk": 5,
+  "fields": {
+    "name": "wau",
+    "rut": "21.222.123-6",
+    "address": "dddd 222",
+    "phone": "+56912345654",
+    "email": "sasdadd@gmai.com",
+    "is_provider": false,
+    "is_active": true,
+    "created_at": "2025-11-29T21:22:19.719Z",
+    "updated_at": "2025-11-29T21:22:19.719Z"
+  }
+},
+{
+  "model": "backend.company",
+  "pk": 6,
+  "fields": {
+    "name": "Tienda Los Andes",
+    "rut": "76234124-7",
+    "address": "Av. Los Andes 123, Temuco",
+    "phone": "+56920000001",
+    "email": "info@losandes.cl",
+    "is_provider": false,
+    "is_active": true,
+    "created_at": "2025-11-29T21:55:25.460Z",
+    "updated_at": "2025-11-29T23:21:21.446Z"
+  }
+},
+{
+  "model": "backend.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$q6KhlhqhAO4HCVPeTkAWaa$TophNL6k+IJFOs6Gk1VxzodDaPllYa7G60FhQ+gso1k=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "super_admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "super_admin@temucosoft.com",
+    "is_staff": true,
+    "date_joined": "2025-11-29T06:26:11.759Z",
+    "rut": "12.345.678-9",
+    "role": "super_admin",
+    "company": 1,
+    "is_active": true,
+    "created_at": "2025-11-29T06:26:11.759Z",
+    "updated_at": "2025-11-29T20:02:47.473Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "backend.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$mASxjnLydZRnyjD69qeeGj$0JdxQFaaNqJhjhG1LHWU3GyP1QmUeWYRWj1KrURUSBA=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "gerente_centro",
+    "first_name": "",
+    "last_name": "",
+    "email": "gerente@tiendacentro.cl",
+    "is_staff": false,
+    "date_joined": "2025-11-29T06:26:13.485Z",
+    "rut": "15.888.888-8",
+    "role": "gerente",
+    "company": 2,
+    "is_active": true,
+    "created_at": "2025-11-29T06:26:13.485Z",
+    "updated_at": "2025-11-29T06:26:14.063Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "backend.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$L0FdxlLhgqtUZ0TSNp94Mb$wzDXy1vDw4QlEthwl9x701LfxF0iX1eQmB2+Ys3qeLo=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "vendedor_centro_1",
+    "first_name": "",
+    "last_name": "",
+    "email": "vendedor1@tiendacentro.cl",
+    "is_staff": false,
+    "date_joined": "2025-11-29T06:26:14.641Z",
+    "rut": "21.888.888-7",
+    "role": "admin_cliente",
+    "company": 2,
+    "is_active": true,
+    "created_at": "2025-11-29T06:26:14.641Z",
+    "updated_at": "2025-11-29T21:36:37.799Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "backend.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$LAg6oKzYaHHfxuZRa9p0A4$Cta865c2kreWwq2tK+xwa+1tSo7G5Uaeu2JBvP5WMhU=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "admin_losandes",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@losandes.cl",
+    "is_staff": false,
+    "date_joined": "2025-11-29T21:55:25.466Z",
+    "rut": "13456789-9",
+    "role": "admin_cliente",
+    "company": 6,
+    "is_active": true,
+    "created_at": "2025-11-29T21:55:25.466Z",
+    "updated_at": "2025-11-29T23:21:22.662Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "backend.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$39Yunzkau0csurMBIMDJSo$KvV2uiY9Frt3RdoFL6T2bw4gpRWdN6IhwozHJ9Uv2uM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "gerente_losandes",
+    "first_name": "",
+    "last_name": "",
+    "email": "gerente@losandes.cl",
+    "is_staff": false,
+    "date_joined": "2025-11-29T23:21:22.674Z",
+    "rut": "24567890-8",
+    "role": "gerente",
+    "company": 6,
+    "is_active": true,
+    "created_at": "2025-11-29T23:21:22.674Z",
+    "updated_at": "2025-11-29T23:21:23.221Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "backend.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$zlPC3V2y2Ixoi2pojGtsba$7T65emnVDZ9WZOqUrRnacEgdO9d9u5CXIqIj3lc6gwo=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "vendedor_losandes",
+    "first_name": "",
+    "last_name": "",
+    "email": "vendedor@losandes.cl",
+    "is_staff": false,
+    "date_joined": "2025-11-29T23:21:23.225Z",
+    "rut": "25678901-9",
+    "role": "vendedor",
+    "company": 6,
+    "is_active": true,
+    "created_at": "2025-11-29T23:21:23.225Z",
+    "updated_at": "2025-11-29T23:21:23.770Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "backend.branch",
+  "pk": 1,
+  "fields": {
+    "name": "Sucursal Centro",
+    "company": 2,
+    "address": "Calle Principal 456, Centro",
+    "phone": "+56987654322",
+    "is_active": true,
+    "created_at": "2025-11-29T06:26:15.785Z"
+  }
+},
+{
+  "model": "backend.branch",
+  "pk": 2,
+  "fields": {
+    "name": "Sucursal Sur",
+    "company": 2,
+    "address": "Avenida Sur 789, Sector Sur",
+    "phone": "+56987654323",
+    "is_active": true,
+    "created_at": "2025-11-29T06:26:15.790Z"
+  }
+},
+{
+  "model": "backend.branch",
+  "pk": 4,
+  "fields": {
+    "name": "Test Sucursal",
+    "company": 6,
+    "address": "dir",
+    "phone": "+56999999999",
+    "is_active": true,
+    "created_at": "2025-11-29T23:04:31.087Z"
+  }
+},
+{
+  "model": "backend.branch",
+  "pk": 5,
+  "fields": {
+    "name": "Casa Central",
+    "company": 6,
+    "address": "Centro 123",
+    "phone": "+56921111111",
+    "is_active": true,
+    "created_at": "2025-11-29T23:12:18.789Z"
+  }
+},
+{
+  "model": "backend.branch",
+  "pk": 6,
+  "fields": {
+    "name": "Sucursal Centro",
+    "company": 6,
+    "address": "Plaza 456",
+    "phone": "+56922222222",
+    "is_active": true,
+    "created_at": "2025-11-29T23:12:18.794Z"
+  }
+},
+{
+  "model": "backend.branch",
+  "pk": 7,
+  "fields": {
+    "name": "Sucursal ola",
+    "company": null,
+    "address": "dddd 21",
+    "phone": "+56231233322",
+    "is_active": true,
+    "created_at": "2025-11-30T00:07:28.373Z"
+  }
+},
+{
+  "model": "backend.supplier",
+  "pk": 1,
+  "fields": {
+    "name": "Distribuidora General",
+    "rut": "76.555.555-5",
+    "contact_name": "Juan P├®rez",
+    "email": "ventas@distribuidora.cl",
+    "phone": "+56912555555",
+    "address": "Calle Industrial 123, Temuco",
+    "payment_terms": "30 d├¡as",
+    "is_active": true,
+    "created_at": "2025-11-29T06:26:15.799Z"
+  }
+},
+{
+  "model": "backend.supplier",
+  "pk": 2,
+  "fields": {
+    "name": "Proveedor A&M",
+    "rut": "76.666.666-6",
+    "contact_name": "Mar├¡a Gonz├ílez",
+    "email": "contacto@am-proveedor.cl",
+    "phone": "+56912666666",
+    "address": "Avenida Comercial 456, Temuco",
+    "payment_terms": "15 d├¡as",
+    "is_active": true,
+    "created_at": "2025-11-29T06:26:15.803Z"
+  }
+},
+{
+  "model": "backend.supplier",
+  "pk": 3,
+  "fields": {
+    "name": "Proveedor Andes",
+    "rut": "76888888-4",
+    "contact_name": "Contacto Andes",
+    "email": "ventas@andes.cl",
+    "phone": "+56923333333",
+    "address": "Bodega Norte",
+    "payment_terms": "",
+    "is_active": true,
+    "created_at": "2025-11-29T23:11:30.165Z"
+  }
+},
+{
+  "model": "backend.supplier",
+  "pk": 4,
+  "fields": {
+    "name": "DIEGO SPA",
+    "rut": "21.332.321-0",
+    "contact_name": "dddfffd",
+    "email": "diegomunozwq@gmail.com",
+    "phone": "+56971341942",
+    "address": "Melipilla",
+    "payment_terms": "",
+    "is_active": true,
+    "created_at": "2025-11-30T00:06:04.397Z"
+  }
+},
+{
+  "model": "backend.product",
+  "pk": 1,
+  "fields": {
+    "sku": "PROD001",
+    "name": "Laptop HP 15\"",
+    "description": "Laptop HP 15 pulgadas, 8GB RAM, 256GB SSD",
+    "category": "Computadoras",
+    "price": "600000.00",
+    "cost": "450000.00",
+    "supplier": 1,
+    "is_active": true,
+    "created_at": "2025-11-29T06:26:15.808Z",
+    "updated_at": "2025-11-29T06:26:15.808Z"
+  }
+},
+{
+  "model": "backend.product",
+  "pk": 2,
+  "fields": {
+    "sku": "PROD002",
+    "name": "Mouse Logitech",
+    "description": "Mouse inal├ímbrico Logitech",
+    "category": "Perif├®ricos",
+    "price": "25000.00",
+    "cost": "15000.00",
+    "supplier": 2,
+    "is_active": true,
+    "created_at": "2025-11-29T06:26:15.812Z",
+    "updated_at": "2025-11-29T06:26:15.812Z"
+  }
+},
+{
+  "model": "backend.product",
+  "pk": 4,
+  "fields": {
+    "sku": "PROD004",
+    "name": "Monitor LG 24\"",
+    "description": "Monitor LG 24 pulgadas Full HD",
+    "category": "Monitores",
+    "price": "200000.00",
+    "cost": "130000.00",
+    "supplier": 2,
+    "is_active": true,
+    "created_at": "2025-11-29T06:26:15.820Z",
+    "updated_at": "2025-11-29T06:26:15.820Z"
+  }
+},
+{
+  "model": "backend.product",
+  "pk": 5,
+  "fields": {
+    "sku": "AND-001",
+    "name": "Cafe Andes 1kg",
+    "description": "",
+    "category": "Alimentos",
+    "price": "11990.00",
+    "cost": "8000.00",
+    "supplier": 3,
+    "is_active": true,
+    "created_at": "2025-11-29T23:14:54.656Z",
+    "updated_at": "2025-11-29T23:21:21.814Z"
+  }
+},
+{
+  "model": "backend.product",
+  "pk": 6,
+  "fields": {
+    "sku": "AND-0044",
+    "name": "Te de la Cordillera",
+    "description": "",
+    "category": "Alimentos",
+    "price": "6990.00",
+    "cost": "4500.00",
+    "supplier": null,
+    "is_active": true,
+    "created_at": "2025-11-29T23:14:54.661Z",
+    "updated_at": "2025-11-29T23:59:27.431Z"
+  }
+},
+{
+  "model": "backend.product",
+  "pk": 7,
+  "fields": {
+    "sku": "AND-003",
+    "name": "Azucar Premium 1kg",
+    "description": "",
+    "category": "Alimentos",
+    "price": "1590.00",
+    "cost": "900.00",
+    "supplier": 3,
+    "is_active": true,
+    "created_at": "2025-11-29T23:14:54.665Z",
+    "updated_at": "2025-11-29T23:21:21.822Z"
+  }
+},
+{
+  "model": "backend.inventory",
+  "pk": 1,
+  "fields": {
+    "branch": 1,
+    "product": 1,
+    "stock": 10,
+    "reorder_point": 3,
+    "last_updated": "2025-11-29T06:26:15.824Z"
+  }
+},
+{
+  "model": "backend.inventory",
+  "pk": 2,
+  "fields": {
+    "branch": 1,
+    "product": 2,
+    "stock": 50,
+    "reorder_point": 15,
+    "last_updated": "2025-11-29T06:26:15.828Z"
+  }
+},
+{
+  "model": "backend.inventory",
+  "pk": 4,
+  "fields": {
+    "branch": 2,
+    "product": 4,
+    "stock": 8,
+    "reorder_point": 2,
+    "last_updated": "2025-11-29T06:26:15.837Z"
+  }
+},
+{
+  "model": "backend.inventory",
+  "pk": 6,
+  "fields": {
+    "branch": 5,
+    "product": 5,
+    "stock": 40,
+    "reorder_point": 10,
+    "last_updated": "2025-11-29T23:21:21.846Z"
+  }
+},
+{
+  "model": "backend.inventory",
+  "pk": 7,
+  "fields": {
+    "branch": 5,
+    "product": 6,
+    "stock": 25,
+    "reorder_point": 8,
+    "last_updated": "2025-11-29T23:21:21.876Z"
+  }
+},
+{
+  "model": "backend.inventory",
+  "pk": 8,
+  "fields": {
+    "branch": 6,
+    "product": 5,
+    "stock": 2222,
+    "reorder_point": 10,
+    "last_updated": "2025-11-30T03:33:16.686Z"
+  }
+},
+{
+  "model": "backend.inventory",
+  "pk": 9,
+  "fields": {
+    "branch": 6,
+    "product": 7,
+    "stock": 29,
+    "reorder_point": 10,
+    "last_updated": "2025-11-30T03:31:56.572Z"
+  }
+},
+{
+  "model": "backend.sale",
+  "pk": 1,
+  "fields": {
+    "branch": 6,
+    "user": [
+      "vendedor_losandes"
+    ],
+    "total": "1590.00",
+    "payment_method": "efectivo",
+    "notes": "",
+    "created_at": "2025-11-30T03:31:56.567Z"
+  }
+},
+{
+  "model": "backend.sale",
+  "pk": 2,
+  "fields": {
+    "branch": 6,
+    "user": [
+      "vendedor_losandes"
+    ],
+    "total": "600000.00",
+    "payment_method": "efectivo",
+    "notes": "",
+    "created_at": "2025-11-30T03:32:03.513Z"
+  }
+},
+{
+  "model": "backend.sale",
+  "pk": 3,
+  "fields": {
+    "branch": 6,
+    "user": [
+      "vendedor_losandes"
+    ],
+    "total": "25000.00",
+    "payment_method": "efectivo",
+    "notes": "",
+    "created_at": "2025-11-30T03:32:10.834Z"
+  }
+},
+{
+  "model": "backend.saleitem",
+  "pk": 1,
+  "fields": {
+    "sale": 1,
+    "product": 7,
+    "quantity": 1,
+    "price": "1590.00"
+  }
+},
+{
+  "model": "backend.order",
+  "pk": 1,
+  "fields": {
+    "customer_name": "vendedor_losandes",
+    "customer_email": "vendedor@losandes.cl",
+    "customer_phone": "+56900000000",
+    "total": "57560.00",
+    "status": "pending",
+    "shipping_address": "",
+    "notes": "Checkout desde carrito",
+    "created_at": "2025-11-30T02:52:09.011Z",
+    "updated_at": "2025-11-30T02:52:09.011Z"
+  }
+},
+{
+  "model": "backend.order",
+  "pk": 2,
+  "fields": {
+    "customer_name": "vendedor_losandes",
+    "customer_email": "vendedor@losandes.cl",
+    "customer_phone": "+56900000000",
+    "total": "84550.00",
+    "status": "pending",
+    "shipping_address": "",
+    "notes": "Checkout desde carrito",
+    "created_at": "2025-11-30T03:01:54.962Z",
+    "updated_at": "2025-11-30T03:01:54.962Z"
+  }
+},
+{
+  "model": "backend.order",
+  "pk": 3,
+  "fields": {
+    "customer_name": "vendedor_losandes",
+    "customer_email": "vendedor@losandes.cl",
+    "customer_phone": "+56900000000",
+    "total": "226590.00",
+    "status": "pending",
+    "shipping_address": "",
+    "notes": "Checkout desde carrito",
+    "created_at": "2025-11-30T03:19:50.807Z",
+    "updated_at": "2025-11-30T03:19:50.807Z"
+  }
+},
+{
+  "model": "backend.order",
+  "pk": 4,
+  "fields": {
+    "customer_name": "vendedor_losandes",
+    "customer_email": "vendedor@losandes.cl",
+    "customer_phone": "+56900000000",
+    "total": "59950.00",
+    "status": "pending",
+    "shipping_address": "",
+    "notes": "Checkout desde carrito",
+    "created_at": "2025-11-30T03:28:00.959Z",
+    "updated_at": "2025-11-30T03:28:00.959Z"
+  }
+},
+{
+  "model": "backend.order",
+  "pk": 5,
+  "fields": {
+    "customer_name": "vendedor_losandes",
+    "customer_email": "vendedor@losandes.cl",
+    "customer_phone": "+56900000000",
+    "total": "318100.00",
+    "status": "pending",
+    "shipping_address": "",
+    "notes": "Checkout desde carrito",
+    "created_at": "2025-11-30T04:16:56.220Z",
+    "updated_at": "2025-11-30T04:16:56.220Z"
+  }
+},
+{
+  "model": "backend.order",
+  "pk": 6,
+  "fields": {
+    "customer_name": "vendedor_losandes",
+    "customer_email": "vendedor@losandes.cl",
+    "customer_phone": "+56900000000",
+    "total": "97910.00",
+    "status": "pending",
+    "shipping_address": "",
+    "notes": "Checkout desde carrito",
+    "created_at": "2025-11-30T04:22:52.342Z",
+    "updated_at": "2025-11-30T04:22:52.342Z"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 1,
+  "fields": {
+    "order": 1,
+    "product": 7,
+    "quantity": 1,
+    "price": "1590.00"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 2,
+  "fields": {
+    "order": 1,
+    "product": 6,
+    "quantity": 1,
+    "price": "6990.00"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 3,
+  "fields": {
+    "order": 1,
+    "product": 2,
+    "quantity": 1,
+    "price": "25000.00"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 4,
+  "fields": {
+    "order": 1,
+    "product": 5,
+    "quantity": 2,
+    "price": "11990.00"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 5,
+  "fields": {
+    "order": 2,
+    "product": 5,
+    "quantity": 1,
+    "price": "11990.00"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 6,
+  "fields": {
+    "order": 2,
+    "product": 6,
+    "quantity": 3,
+    "price": "6990.00"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 7,
+  "fields": {
+    "order": 2,
+    "product": 2,
+    "quantity": 2,
+    "price": "25000.00"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 8,
+  "fields": {
+    "order": 2,
+    "product": 7,
+    "quantity": 1,
+    "price": "1590.00"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 9,
+  "fields": {
+    "order": 3,
+    "product": 7,
+    "quantity": 1,
+    "price": "1590.00"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 10,
+  "fields": {
+    "order": 3,
+    "product": 2,
+    "quantity": 9,
+    "price": "25000.00"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 11,
+  "fields": {
+    "order": 4,
+    "product": 5,
+    "quantity": 5,
+    "price": "11990.00"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 12,
+  "fields": {
+    "order": 5,
+    "product": 5,
+    "quantity": 21,
+    "price": "11990.00"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 13,
+  "fields": {
+    "order": 5,
+    "product": 6,
+    "quantity": 5,
+    "price": "6990.00"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 14,
+  "fields": {
+    "order": 5,
+    "product": 2,
+    "quantity": 1,
+    "price": "25000.00"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 15,
+  "fields": {
+    "order": 5,
+    "product": 7,
+    "quantity": 4,
+    "price": "1590.00"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 16,
+  "fields": {
+    "order": 6,
+    "product": 5,
+    "quantity": 7,
+    "price": "11990.00"
+  }
+},
+{
+  "model": "backend.orderitem",
+  "pk": 17,
+  "fields": {
+    "order": 6,
+    "product": 6,
+    "quantity": 2,
+    "price": "6990.00"
+  }
+},
+{
+  "model": "backend.cart",
+  "pk": 7,
+  "fields": {
+    "user": [
+      "vendedor_losandes"
+    ],
+    "created_at": "2025-11-30T04:22:52.375Z",
+    "updated_at": "2025-11-30T04:22:52.375Z"
+  }
+},
+{
+  "model": "backend.subscription",
+  "pk": 2,
+  "fields": {
+    "company": 4,
+    "plan_name": "basico",
+    "start_date": "2025-11-30",
+    "end_date": "2025-11-30",
+    "active": true,
+    "created_at": "2025-11-29T21:25:20.793Z",
+    "updated_at": "2025-11-29T21:25:20.793Z"
+  }
+},
+{
+  "model": "backend.subscription",
+  "pk": 3,
+  "fields": {
+    "company": 6,
+    "plan_name": "premium",
+    "start_date": "2025-11-30",
+    "end_date": "2025-12-04",
+    "active": true,
+    "created_at": "2025-11-30T00:33:19.311Z",
+    "updated_at": "2025-11-30T00:33:19.311Z"
+  }
+}
+]

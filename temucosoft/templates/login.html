@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TemucoSoft</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .login-wrapper { width: 100%; max-width: 450px; padding: 1rem; }
+        .login-container {
+            background: white; padding: 2.5rem; border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .login-header { text-align: center; margin-bottom: 2rem; }
+        .login-header h1 { color: #667eea; font-weight: bold; font-size: 2.2rem; margin-bottom: 0.4rem; }
+        .login-header p { color: #999; margin: 0; }
+        .form-control:focus { border-color: #667eea; box-shadow: 0 0 0 0.2rem rgba(102,126,234,0.25); }
+        .btn-login {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none; padding: 0.75rem; font-weight: bold; width: 100%;
+            transition: all 0.3s ease;
+        }
+        .btn-login:hover { background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); color: white; }
+        .error-message, .success-message {
+            margin-top: 1rem; display: none; padding: 0.75rem; border-radius: 4px;
+        }
+        .error-message { color: #dc3545; background: #f8d7da; border: 1px solid #f5c6cb; }
+        .success-message { color: #155724; background: #d4edda; border: 1px solid #c3e6cb; }
+        .token-display { background: #f0f0f0; padding: 1rem; border-radius: 4px; margin-top: 1rem; display: none; }
+        .token-display.active { display: block; }
+        .token-display code { word-break: break-all; color: #667eea; font-size: 0.85rem; }
+        .footer-text { text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee; color: #999; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-container">
+            <div class="login-header">
+                <h1><i class="fas fa-store"></i> TemucoSoft</h1>
+                <p>Sistema de Gestión Integral</p>
+            </div>
+
+            <div class="alert alert-info py-2">
+                Autenticación con <strong>JWT</strong>. Obtén el token y úsalo en la API como
+                <code>Authorization: Bearer &lt;token&gt;</code>.
+            </div>
+
+            <div id="jwtForm" class="auth-form active">
+                <form id="jwtLoginForm">
+                    <div class="mb-3">
+                        <label for="jwtUsername" class="form-label"><i class="fas fa-user"></i> Usuario</label>
+                        <input type="text" class="form-control" id="jwtUsername" name="username" required placeholder="Ingresa tu usuario">
+                    </div>
+                    <div class="mb-3">
+                        <label for="jwtPassword" class="form-label"><i class="fas fa-lock"></i> Contraseña</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="jwtPassword" name="password" required placeholder="Ingresa tu contraseña">
+                            <button class="btn btn-outline-secondary" type="button" id="togglePwd" aria-label="Mostrar u ocultar contraseña">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-login"><i class="fas fa-key"></i> Obtener Token JWT</button>
+                    <div class="error-message" id="jwtErrorMessage"></div>
+                    <div class="success-message" id="jwtSuccessMessage"></div>
+                    <div class="token-display" id="tokenDisplay">
+                        <small class="text-muted">Token Access (almacenado en localStorage):</small>
+                        <code id="tokenCode"></code>
+                        <div class="mt-2">
+                            <button type="button" class="btn btn-sm btn-primary" onclick="goToDashboardJWT()">
+                                <i class="fas fa-arrow-right"></i> Ir al Dashboard
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="footer-text">
+                <p><i class="fas fa-lock"></i> Conexión segura | <i class="fas fa-shield-alt"></i> Datos encriptados</p>
+                <p><small>TemucoSoft v1.0</small></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/api.js' %}"></script>
+    <script>
+        // Llenar datos demo (solo JWT)
+        function fillDemoUser(username, password) {
+            document.getElementById('jwtUsername').value = username;
+            document.getElementById('jwtPassword').value = password;
+            document.getElementById('jwtLoginForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // JWT Login
+        document.getElementById('jwtLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('jwtUsername').value;
+            const password = document.getElementById('jwtPassword').value;
+            const errorDiv = document.getElementById('jwtErrorMessage');
+            const successDiv = document.getElementById('jwtSuccessMessage');
+            const tokenDisplay = document.getElementById('tokenDisplay');
+            const tokenCode = document.getElementById('tokenCode');
+
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+            tokenDisplay.classList.remove('active');
+
+            try {
+                const response = await apiClient.login(username, password);
+                const profile = await apiClient.getUserProfile();
+                localStorage.setItem('user_role', profile.role);
+                localStorage.setItem('auth_method', 'jwt');
+
+                const tokenShort = response.access.substring(0, 50) + '...';
+                tokenCode.textContent = tokenShort;
+                tokenDisplay.classList.add('active');
+
+                successDiv.innerHTML = '<i class="fas fa-check-circle"></i> Token obtenido correctamente. Almacenado en localStorage.';
+                successDiv.style.display = 'block';
+            } catch (error) {
+                errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Error al obtener token. Verifica tus credenciales.';
+                errorDiv.style.display = 'block';
+                console.error('JWT login error:', error);
+            }
+        });
+
+        function goToDashboardJWT() {
+            window.location.href = '/dashboard/';
+        }
+
+        // Mostrar/ocultar contraseña
+        (function () {
+            const toggle = document.getElementById('togglePwd');
+            const input = document.getElementById('jwtPassword');
+            if (!toggle || !input) return;
+            toggle.addEventListener('click', () => {
+                const isPassword = input.type === 'password';
+                input.type = isPassword ? 'text' : 'password';
+                toggle.querySelector('i').classList.toggle('fa-eye');
+                toggle.querySelector('i').classList.toggle('fa-eye-slash');
+            });
+        })();
+
+        if (apiClient.isAuthenticated()) {
+            window.location.href = '/dashboard/';
+        }
+    </script>
+</body>
+</html>
