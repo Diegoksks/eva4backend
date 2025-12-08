@@ -47,7 +47,6 @@ urlpatterns = [
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 
     # SuscripciÃ³n propia (debe ir antes del include del router)
-    path('api/subscriptions/me/', SubscriptionMyCompanyView.as_view(), name='subscription-me'),
     # Carrito
     path('api/cart/', CartView.as_view(), name='cart-view'),
     path('api/cart/add/', CartAddView.as_view(), name='cart-add'),

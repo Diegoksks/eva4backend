@@ -62,6 +62,17 @@ class InventoryViewSet(viewsets.ModelViewSet):
             return self.queryset
         return self.queryset.filter(branch__company_id=getattr(user, "company_id", None))
 
+    def perform_create(self, serializer):
+        serializer.save()
+
+    def perform_create(self, serializer):
+        user = self.request.user
+        branch = serializer.validated_data.get("branch")
+        if getattr(user, "role", None) != "super_admin":
+            if not branch or branch.company_id != getattr(user, "company_id", None):
+                raise ValidationError({"branch": "No puedes crear inventario en otra empresa."})
+        serializer.save()
+
 class PurchaseViewSet(viewsets.ModelViewSet):
     queryset = Purchase.objects.select_related("branch", "supplier", "product")
     serializer_class = PurchaseSerializer
@@ -141,6 +152,20 @@ class CustomUserViewSet(viewsets.ModelViewSet):
         if getattr(user, "role", None) == "super_admin":
             return self.queryset
         return self.queryset.filter(company_id=getattr(user, "company_id", None))
+
+    def perform_create(self, serializer):
+        user = self.request.user
+        if getattr(user, "role", None) == "admin_cliente":
+            serializer.save(company=user.company)
+        else:
+            serializer.save()
+
+    def perform_update(self, serializer):
+        user = self.request.user
+        if getattr(user, "role", None) == "admin_cliente":
+            serializer.save(company=user.company)
+        else:
+            serializer.save()
 
 # Sale ViewSet
 class SaleViewSet(viewsets.ModelViewSet):
